@@ -47,7 +47,7 @@ Các lam kính sau đó được số hóa dưới kính hiển vi quang học l
 Phiên bản `v2.0` hiện tại được chia sẵn bằng phương pháp [lấy mẫu ngẫu nhiên phân tầng (stratified random split)](https://scikit-learn.org/stable/modules/cross_validation.html#stratification) với hạt giống ngẫu nhiên cố định theo tỷ lệ **70% huấn luyện** ($15{,}704$ ảnh), **15% kiểm định** ($3{,}365$ ảnh) và **15% kiểm thử** ($3{,}365$ ảnh), bảo toàn nguyên vẹn tỷ lệ phân bố của cả năm nhóm tổn thương tế bào vảy theo [Hệ thống Bethesda](https://www.ncbi.nlm.nih.gov/books/NBK2670/) (liên quan đến tiến triển nhiễm [Virus HPV](https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer)):
 
 | Nhãn lớp | Tên thuật ngữ chẩn đoán đầy đủ | Tổng số |
-| :--- | :--- | :---: |
+| :---: | :--- | :---: |
 | **ASC-US** | Atypical Squamous Cells of Undetermined Significance *(Tế bào vảy không điển hình có ý nghĩa không xác định)* | 3,869 |
 | **ASC-H** | Atypical Squamous Cells, Cannot Exclude HSIL *(Tế bào vảy không điển hình, không thể loại trừ tổn thương nội biểu mô vảy độ cao)* | 5,669 |
 | **LSIL** | Low-Grade Squamous Intraepithelial Lesion *(Tổn thương nội biểu mô vảy độ thấp)* | 4,780 |
@@ -131,12 +131,12 @@ Trong công bố [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007
 
 <div align="center">
 
-<img src="src/figures/model-per-inputsize.png" alt="Kết quả các mô hình đơn lẻ trên v1.0" width="88%"><br>
+<img src="src/figures/model-per-inputsize.png" alt="Kết quả các mô hình đơn lẻ trên v1.0" width="80%"><br>
 <sub><b>Hình 1:</b> Hiệu năng phân loại của từng mô hình đơn lẻ trên tập <code>v1.0</code> theo các kích thước đầu vào (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 <br>
 
-<img src="src/figures/ensemble-per-inputsize.png" alt="Kết quả học tổ hợp trên v1.0" width="88%"><br>
+<img src="src/figures/ensemble-per-inputsize.png" alt="Kết quả học tổ hợp trên v1.0" width="80%"><br>
 <sub><b>Hình 2:</b> Hiệu năng của các chiến lược học tổ hợp xếp chồng (stacking ensemble) trên tập <code>v1.0</code> (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 </div>
@@ -147,7 +147,7 @@ Trong công bố [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007
 
 <div align="center">
 
-<img src="src/figures/finetune-2fullyconnected.png" alt="Tinh chỉnh với 2 lớp kết nối đầy đủ trên v1.0" width="88%"><br>
+<img src="src/figures/finetune-2fullyconnected.png" alt="Tinh chỉnh với 2 lớp kết nối đầy đủ trên v1.0" width="80%"><br>
 <sub><b>Hình 3:</b> Kiến trúc tinh chỉnh với hai lớp kết nối đầy đủ trên tập <code>v1.0</code> (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18">Tran et al., 2024b</a>).</sub>
 
 </div>

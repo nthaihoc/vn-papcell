@@ -47,7 +47,7 @@ Glass slides were digitized under clinical optical microscopy, after which indiv
 The current `v2.0` release is partitioned via a fixed-seed [stratified random split](https://scikit-learn.org/stable/modules/cross_validation.html#stratification) into **70% training** ($15{,}704$), **15% validation** ($3{,}365$), and **15% test** ($3{,}365$) subsets, preserving class proportions across all five [Bethesda System](https://www.ncbi.nlm.nih.gov/books/NBK2670/) categories (associated with [Human Papillomavirus (HPV)](https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer) progression):
 
 | Class Label | Full Diagnostic Terminology | Total |
-| :--- | :--- | :---: |
+| :---: | :--- | :---: |
 | **ASC-US** | Atypical Squamous Cells of Undetermined Significance | 3,869 |
 | **ASC-H** | Atypical Squamous Cells, Cannot Exclude HSIL | 5,669 |
 | **LSIL** | Low-Grade Squamous Intraepithelial Lesion | 4,780 |
@@ -131,12 +131,12 @@ In [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007/978-3-031-809
 
 <div align="center">
 
-<img src="src/figures/model-per-inputsize.png" alt="Single Backbone Results v1.0" width="88%"><br>
+<img src="src/figures/model-per-inputsize.png" alt="Single Backbone Results v1.0" width="80%"><br>
 <sub><b>Figure 1:</b> Single-model classification performance on <code>v1.0</code> across input resolutions (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 <br>
 
-<img src="src/figures/ensemble-per-inputsize.png" alt="Ensemble Learning Results v1.0" width="88%"><br>
+<img src="src/figures/ensemble-per-inputsize.png" alt="Ensemble Learning Results v1.0" width="80%"><br>
 <sub><b>Figure 2:</b> Heterogeneous stacking ensemble performance on <code>v1.0</code> across pooling strategies (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 </div>
@@ -147,7 +147,7 @@ In [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007/978-3-031-809
 
 <div align="center">
 
-<img src="src/figures/finetune-2fullyconnected.png" alt="Fine-tuning with 2 fully connected layers on v1.0" width="88%"><br>
+<img src="src/figures/finetune-2fullyconnected.png" alt="Fine-tuning with 2 fully connected layers on v1.0" width="80%"><br>
 <sub><b>Figure 3:</b> Fine-tuning strategy with two fully connected layers on <code>v1.0</code> (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18">Tran et al., 2024b</a>).</sub>
 
 </div>
