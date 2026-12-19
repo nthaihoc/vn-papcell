@@ -47,7 +47,7 @@ Glass slides were digitized under clinical optical microscopy, after which indiv
 The current `v2.0` release is partitioned via a fixed-seed [stratified random split](https://scikit-learn.org/stable/modules/cross_validation.html#stratification) into **70% training** ($15{,}704$), **15% validation** ($3{,}365$), and **15% test** ($3{,}365$) subsets, preserving class proportions across all five [Bethesda System](https://www.ncbi.nlm.nih.gov/books/NBK2670/) categories (associated with [Human Papillomavirus (HPV)](https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer) progression):
 
 | Class Label | Full Diagnostic Terminology | Total |
-| :---: | :--- | :---: |
+| :--- | :--- | :---: |
 | **ASC-US** | Atypical Squamous Cells of Undetermined Significance | 3,869 |
 | **ASC-H** | Atypical Squamous Cells, Cannot Exclude HSIL | 5,669 |
 | **LSIL** | Low-Grade Squamous Intraepithelial Lesion | 4,780 |
@@ -57,7 +57,7 @@ The current `v2.0` release is partitioned via a fixed-seed [stratified random sp
 
 ## Usage
 
-### Install the Kaggle API
+**Step 1 - Install the Kaggle API.** 
 
 Install the official [Kaggle API](https://github.com/Kaggle/kaggle-api) command-line client via `pip`:
 
@@ -65,35 +65,32 @@ Install the official [Kaggle API](https://github.com/Kaggle/kaggle-api) command-
 pip install kaggle
 ```
 
-### Configure API Credentials
+**Step 2 - Configure API Credentials.** 
 
-1. Sign in to your Kaggle account, go to **Settings $\rightarrow$ API $\rightarrow$ Create New Token**. This automatically downloads `kaggle.json` to your `Downloads` folder.
-2. Create the `.kaggle` configuration directory and move `kaggle.json` into it using the commands below for your operating system:
+Sign in to your Kaggle account, go to (Settings $\rightarrow$ API $\rightarrow$ Create New Token). This automatically downloads `kaggle.json` to your `Downloads` folder.
+Create the `.kaggle` configuration directory and move `kaggle.json` into it using the commands below for your operating system:
 
-   - **Linux / macOS (Bash / Zsh):**
+- **Linux / macOS (Bash / Zsh):**
 
-   ```bash
-   mkdir -p ~/.kaggle
-   mv ~/Downloads/kaggle.json ~/.kaggle/
-   chmod 600 ~/.kaggle/kaggle.json
-   ```
-
-   - **Windows (PowerShell):**
+    ```bash
+    mkdir -p ~/.kaggle
+    mv ~/Downloads/kaggle.json ~/.kaggle/
+    chmod 600 ~/.kaggle/kaggle.json
+    ```
+- **Windows (PowerShell):**
 
    ```powershell
    New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.kaggle"
    Move-Item -Path "$env:USERPROFILE\Downloads\kaggle.json" -Destination "$env:USERPROFILE\.kaggle\kaggle.json" -Force
    ```
 
-### Download and Extract the Dataset
+**Step 3 - Download and Extract the Dataset.**
 
-Run the following command to download `VN-PapCell v2.0` from [Kaggle](https://www.kaggle.com/datasets/nguyenthaihoc/datasets-iast) and automatically extract it into `data/vn-papcell`:
+Run the following command to download `VN-PapCell v2.0` from [Kaggle](https://www.kaggle.com/datasets/nguyenthaihoc/datasets-iast) and automatically extract it into `data/`:
 
 ```bash
-kaggle datasets download -d nguyenthaihoc/datasets-iast -p data/vn-papcell --unzip
+kaggle datasets download -d nguyenthaihoc/datasets-iast -p data/ --unzip
 ```
-
-### Extracted Directory Structure
 
 Once extracted, `data/vn-papcell/` follows the full stratified directory tree below:
 
@@ -125,29 +122,25 @@ data/vn-papcell/
 
 Because `v1.0` was merged into `v2.0`, the results below serve as historical reference baselines on the initial $15{,}645$-image cohort rather than direct comparisons against the `v2.0` test set.
 
-### Ensemble Learning Across Input Resolutions
-
-In [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19), six ImageNet-pretrained backbones (MobileNetV2, InceptionV3, InceptionResNetV2, VGG16, ResNet101, and Xception) and seven stacking ensemble pooling methods (Majority Voting, Fuzzy Distance, KNN, Naive Bayes, Decision Tree, SVM, and Logistic Regression) were evaluated on `v1.0` ($80/10/10$ split) at resolutions of $128 \times 128$, $224 \times 224$, and $256 \times 256$.
+**Ensemble Learning Across Input Resolutions.** In [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19), six ImageNet-pretrained backbones (MobileNetV2, InceptionV3, InceptionResNetV2, VGG16, ResNet101, and Xception) and seven stacking ensemble pooling methods (Majority Voting, Fuzzy Distance, KNN, Naive Bayes, Decision Tree, SVM, and Logistic Regression) were evaluated on `v1.0` ($80/10/10$ split) at resolutions of $128 \times 128$, $224 \times 224$, and $256 \times 256$.
 
 <div align="center">
 
-<img src="src/figures/model-per-inputsize.png" alt="Single Backbone Results v1.0" width="80%"><br>
+<img src="src/figures/model-per-inputsize.png" alt="Single Backbone Results v1.0" width="70%"><br>
 <sub><b>Figure 1:</b> Single-model classification performance on <code>v1.0</code> across input resolutions (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 <br>
 
-<img src="src/figures/ensemble-per-inputsize.png" alt="Ensemble Learning Results v1.0" width="80%"><br>
+<img src="src/figures/ensemble-per-inputsize.png" alt="Ensemble Learning Results v1.0" width="70%"><br>
 <sub><b>Figure 2:</b> Heterogeneous stacking ensemble performance on <code>v1.0</code> across pooling strategies (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 </div>
 
-### Transfer Learning and Fine-Tuning Strategies
-
-In [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18), frozen feature extraction and end-to-end fine-tuning with dual fully connected heads were compared on `v1.0` across VGG19, InceptionV3, ResNet101, DenseNet201, ViT, and FasterViT.
+**Transfer Learning and Fine-Tuning Strategies.** In [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18), frozen feature extraction and end-to-end fine-tuning with dual fully connected heads were compared on `v1.0` across VGG19, InceptionV3, ResNet101, DenseNet201, ViT, and FasterViT.
 
 <div align="center">
 
-<img src="src/figures/finetune-2fullyconnected.png" alt="Fine-tuning with 2 fully connected layers on v1.0" width="80%"><br>
+<img src="src/figures/finetune-2fullyconnected.png" alt="Fine-tuning with 2 fully connected layers on v1.0" width="70%"><br>
 <sub><b>Figure 3:</b> Fine-tuning strategy with two fully connected layers on <code>v1.0</code> (Source: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18">Tran et al., 2024b</a>).</sub>
 
 </div>

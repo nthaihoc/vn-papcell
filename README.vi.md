@@ -47,7 +47,7 @@ Các lam kính sau đó được số hóa dưới kính hiển vi quang học l
 Phiên bản `v2.0` hiện tại được chia sẵn bằng phương pháp [lấy mẫu ngẫu nhiên phân tầng (stratified random split)](https://scikit-learn.org/stable/modules/cross_validation.html#stratification) với hạt giống ngẫu nhiên cố định theo tỷ lệ **70% huấn luyện** ($15{,}704$ ảnh), **15% kiểm định** ($3{,}365$ ảnh) và **15% kiểm thử** ($3{,}365$ ảnh), bảo toàn nguyên vẹn tỷ lệ phân bố của cả năm nhóm tổn thương tế bào vảy theo [Hệ thống Bethesda](https://www.ncbi.nlm.nih.gov/books/NBK2670/) (liên quan đến tiến triển nhiễm [Virus HPV](https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer)):
 
 | Nhãn lớp | Tên thuật ngữ chẩn đoán đầy đủ | Tổng số |
-| :---: | :--- | :---: |
+| :---- | :--- | :---: |
 | **ASC-US** | Atypical Squamous Cells of Undetermined Significance *(Tế bào vảy không điển hình có ý nghĩa không xác định)* | 3,869 |
 | **ASC-H** | Atypical Squamous Cells, Cannot Exclude HSIL *(Tế bào vảy không điển hình, không thể loại trừ tổn thương nội biểu mô vảy độ cao)* | 5,669 |
 | **LSIL** | Low-Grade Squamous Intraepithelial Lesion *(Tổn thương nội biểu mô vảy độ thấp)* | 4,780 |
@@ -57,45 +57,42 @@ Phiên bản `v2.0` hiện tại được chia sẵn bằng phương pháp [lấ
 
 ## Hướng dẫn Sử dụng
 
-### Cài đặt Kaggle API
+**Bước 1 - Cài đặt Kaggle API.** 
 
-Cài đặt công cụ dòng lệnh chính thức của [Kaggle API](https://github.com/Kaggle/kaggle-api) thông qua `pip`:
+Cài đặt công cụ dòng lệnh [Kaggle API](https://github.com/Kaggle/kaggle-api) chính thức thông qua `pip`:
 
 ```bash
 pip install kaggle
 ```
 
-### Cấu hình Khóa Xác thực API
+**Bước 2 - Cấu hình thông tin xác thực API.** 
 
-1. Đăng nhập vào tài khoản Kaggle của bạn, truy cập **Settings $\rightarrow$ API $\rightarrow$ Create New Token**. Hệ thống sẽ tự động tải tệp `kaggle.json` về thư mục `Downloads`.
-2. Tạo thư mục cấu hình `.kaggle` và di chuyển tệp `kaggle.json` vào đó bằng các câu lệnh tương ứng với hệ điều hành của bạn:
+Đăng nhập vào tài khoản Kaggle của bạn, truy cập (Settings $\rightarrow$ API $\rightarrow$ Create New Token). Thao tác này sẽ tự động tải tệp `kaggle.json` về thư mục `Downloads` của bạn.
+Tạo thư mục cấu hình `.kaggle` và di chuyển tệp `kaggle.json` vào đó bằng các câu lệnh tương ứng với hệ điều hành của bạn dưới đây:
 
-   - **Linux / macOS (Bash / Zsh):**
+- **Linux / macOS (Bash / Zsh):**
 
-   ```bash
-   mkdir -p ~/.kaggle
-   mv ~/Downloads/kaggle.json ~/.kaggle/
-   chmod 600 ~/.kaggle/kaggle.json
-   ```
-
-   - **Windows (PowerShell):**
+    ```bash
+    mkdir -p ~/.kaggle
+    mv ~/Downloads/kaggle.json ~/.kaggle/
+    chmod 600 ~/.kaggle/kaggle.json
+    ```
+- **Windows (PowerShell):**
 
    ```powershell
    New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.kaggle"
    Move-Item -Path "$env:USERPROFILE\Downloads\kaggle.json" -Destination "$env:USERPROFILE\.kaggle\kaggle.json" -Force
    ```
 
-### Tải xuống và Giải nén Bộ dữ liệu
+**Bước 3 - Tải xuống và giải nén bộ dữ liệu.**
 
-Chạy câu lệnh dưới đây để tải `VN-PapCell v2.0` từ [Kaggle](https://www.kaggle.com/datasets/nguyenthaihoc/datasets-iast) và tự động giải nén vào thư mục `data/vn-papcell`:
+Chạy câu lệnh sau để tải `VN-PapCell v2.0` từ [Kaggle](https://www.kaggle.com/datasets/nguyenthaihoc/datasets-iast) và tự động giải nén vào thư mục `data/`:
 
 ```bash
-kaggle datasets download -d nguyenthaihoc/datasets-iast -p data/vn-papcell --unzip
+kaggle datasets download -d nguyenthaihoc/datasets-iast -p data/ --unzip
 ```
 
-### Cấu trúc Thư mục sau khi Giải nén
-
-Sau khi giải nén hoàn tất, thư mục `data/vn-papcell/` có cấu trúc cây phân tầng đầy đủ như sau:
+Sau khi giải nén, thư mục `data/vn-papcell/` sẽ có cấu trúc cây phân tầng đầy đủ như sau:
 
 ```text
 data/vn-papcell/
@@ -125,29 +122,25 @@ data/vn-papcell/
 
 Do phiên bản `v1.0` đã được hợp nhất trực tiếp vào `v2.0`, các kết quả thực nghiệm dưới đây đóng vai trò là mốc tham chiếu lịch sử trên tập dữ liệu sơ khởi $15{,}645$ ảnh, không dùng để so sánh trực tiếp trên tập kiểm thử `test` của phiên bản `v2.0`.
 
-### Học Tổ hợp (Ensemble Learning) theo Kích thước Ảnh Đầu vào
-
-Trong công bố [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19), sáu kiến trúc mạng tiền huấn luyện trên ImageNet (MobileNetV2, InceptionV3, InceptionResNetV2, VGG16, ResNet101 và Xception) cùng bảy phương pháp tổng hợp dự đoán xếp chồng (Majority Voting, Fuzzy Distance, KNN, Naive Bayes, Decision Tree, SVM và Logistic Regression) đã được đánh giá trên tập `v1.0` (tỷ lệ chia $80/10/10$) ở các độ phân giải đầu vào $128 \times 128$, $224 \times 224$ và $256 \times 256$.
+**Học Tổ hợp (Ensemble Learning) theo Kích thước Ảnh Đầu vào.** Trong công bố [Tran et al. (2024a)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19), sáu kiến trúc mạng tiền huấn luyện trên ImageNet (MobileNetV2, InceptionV3, InceptionResNetV2, VGG16, ResNet101 và Xception) cùng bảy phương pháp tổng hợp dự đoán xếp chồng (Majority Voting, Fuzzy Distance, KNN, Naive Bayes, Decision Tree, SVM và Logistic Regression) đã được đánh giá trên tập `v1.0` (tỷ lệ chia $80/10/10$) ở các độ phân giải đầu vào $128 \times 128$, $224 \times 224$ và $256 \times 256$.
 
 <div align="center">
 
-<img src="src/figures/model-per-inputsize.png" alt="Kết quả các mô hình đơn lẻ trên v1.0" width="80%"><br>
+<img src="src/figures/model-per-inputsize.png" alt="Kết quả các mô hình đơn lẻ trên v1.0" width="70%"><br>
 <sub><b>Hình 1:</b> Hiệu năng phân loại của từng mô hình đơn lẻ trên tập <code>v1.0</code> theo các kích thước đầu vào (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 <br>
 
-<img src="src/figures/ensemble-per-inputsize.png" alt="Kết quả học tổ hợp trên v1.0" width="80%"><br>
+<img src="src/figures/ensemble-per-inputsize.png" alt="Kết quả học tổ hợp trên v1.0" width="70%"><br>
 <sub><b>Hình 2:</b> Hiệu năng của các chiến lược học tổ hợp xếp chồng (stacking ensemble) trên tập <code>v1.0</code> (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_19">Tran et al., 2024a</a>).</sub>
 
 </div>
 
-### Học Chuyển giao và Chiến lược Tinh chỉnh (Fine-Tuning)
-
-Trong công bố [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18), phương pháp trích xuất đặc trưng đóng băng và tinh chỉnh toàn bộ mạng với hai lớp kết nối đầy đủ (fully connected) đã được khảo sát đối chứng trên tập `v1.0` qua các kiến trúc VGG19, InceptionV3, ResNet101, DenseNet201, ViT và FasterViT.
+**Học Chuyển giao và Chiến lược Tinh chỉnh (Fine-Tuning).** Trong công bố [Tran et al. (2024b)](https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18), phương pháp trích xuất đặc trưng đóng băng và tinh chỉnh toàn bộ mạng với hai lớp kết nối đầy đủ (fully connected) đã được khảo sát đối chứng trên tập `v1.0` qua các kiến trúc VGG19, InceptionV3, ResNet101, DenseNet201, ViT và FasterViT.
 
 <div align="center">
 
-<img src="src/figures/finetune-2fullyconnected.png" alt="Tinh chỉnh với 2 lớp kết nối đầy đủ trên v1.0" width="80%"><br>
+<img src="src/figures/finetune-2fullyconnected.png" alt="Tinh chỉnh với 2 lớp kết nối đầy đủ trên v1.0" width="70%"><br>
 <sub><b>Hình 3:</b> Kiến trúc tinh chỉnh với hai lớp kết nối đầy đủ trên tập <code>v1.0</code> (Nguồn: <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_18">Tran et al., 2024b</a>).</sub>
 
 </div>
